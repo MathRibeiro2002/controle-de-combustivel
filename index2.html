@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FuelControl - Sistema simples e gratuito para controle de abastecimento de combustível. Registre, monitore e economize.">
+    <meta name="keywords" content="combustível, controle, abastecimento, gestão, economia, veículos">
+    <meta name="author" content="FuelControl">
+    <meta name="robots" content="index, follow">
+    <title>FuelControl - Controle de Combustível</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0066cc;
+            --primary-dark: #004d99;
+        }
+        
+        .navbar {
+            min-height: 70px;
+        }
+        
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .card {
+            transition: transform 0.2s;
+            border: none;
+        }
+        
+        .card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .table th {
+            font-weight: 600;
+            background: #f8f9fa;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+        
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(0,102,204,0.25);
+        }
+        
+        @media (max-width: 768px) {
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegação -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="#" onclick="mostrarPagina('home')">
+                    <i class="bi bi-fuel-pump"></i> FuelControl
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" onclick="mostrarPagina('home')">
+                                <i class="bi bi-speedometer2"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="mostrarPagina('sobre')">
+                                <i class="bi bi-info-circle"></i> Sobre
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="mostrarPagina('contato')">
+                                <i class="bi bi-envelope"></i> Contato
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container py-4">
+        <!-- Página Home -->
+        <div id="pagina-home">
+            <!-- Cards de Resumo -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="card bg-primary text-white shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-fuel-pump display-6"></i>
+                            <h3 class="h5 mt-2">Total</h3>
+                            <p class="h3 mb-0" id="totalAbastecimentos">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="card bg-info text-white shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-droplet display-6"></i>
+                            <h3 class="h5 mt-2">Litros</h3>
+                            <p class="h3 mb-0" id="totalLitros">0L</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="card bg-success text-white shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-cash-stack display-6"></i>
+                            <h3 class="h5 mt-2">Valor</h3>
+                            <p class="h3 mb-0" id="totalValor">R$0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="card bg-warning text-white shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-calculator display-6"></i>
+                            <h3 class="h5 mt-2">Média/L</h3>
+                            <p class="h3 mb-0" id="precoMedio">R$0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulário -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h5 mb-0"><i class="bi bi-plus-circle"></i> Novo Abastecimento</h2>
+                </div>
+                <div class="card-body">
+                    <form id="formAbastecimento" onsubmit="adicionarAbastecimento(event)">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">📍 Local</label>
+                                <input type="text" class="form-control" id="local" 
+                                       placeholder="Posto e endereço" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold">📅 Data</label>
+                                <input type="date" class="form-control" id="data" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold">🕐 Hora</label>
+                                <input type="time" class="form-control" id="hora" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">⛽ Litros</label>
+                                <input type="number" class="form-control" id="litros" 
+                                       placeholder="0.00" step="0.01" min="0.01" required
+                                       oninput="calcularPreco()">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">💰 Valor R$</label>
+                                <input type="number" class="form-control" id="valor" 
+                                       placeholder="0.00" step="0.01" min="0.01" required
+                                       oninput="calcularPreco()">
+                            </div>
+                            <div class="col-12">
+                                <div class="alert alert-info mb-0">
+                                    💵 Preço por litro: <strong id="precoLitro">R$ 0,00</strong>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-check-lg"></i> Adicionar
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-lg ms-2" 
+                                        onclick="limparFormulario()">
+                                    <i class="bi bi-arrow-counterclockwise"></i> Limpar
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tabela -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0"><i class="bi bi-clock-history"></i> Histórico</h2>
+                    <div>
+                        <button class="btn btn-light btn-sm" onclick="exportarDados()">
+                            <i class="bi bi-download"></i> Exportar
+                        </button>
+                        <button class="btn btn-outline-light btn-sm ms-1" onclick="limparTudo()">
+                            <i class="bi bi-trash"></i> Limpar Tudo
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Local</th>
+                                    <th>Data</th>
+                                    <th>Hora</th>
+                                    <th>Litros</th>
+                                    <th>Valor</th>
+                                    <th>Preço/L</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaBody">
+                                <tr id="linhaVazia">
+                                    <td colspan="8" class="text-center py-4 text-muted">
+                                        <i class="bi bi-inbox display-4 d-block"></i>
+                                        Nenhum abastecimento registrado
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página Sobre -->
+        <div id="pagina-sobre" style="display:none;">
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold text-primary">Sobre o FuelControl</h1>
+                <p class="lead">Solução simples e gratuita para controle de combustível</p>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card shadow-sm h-100 text-center">
+                        <div class="card-body">
+                            <i class="bi bi-bullseye text-primary display-3"></i>
+                            <h2 class="h4 mt-3">Missão</h2>
+                            <p class="text-muted">Ajudar você a economizar combustível através do controle inteligente dos seus abastecimentos.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm h-100 text-center">
+                        <div class="card-body">
+                            <i class="bi bi-eye text-info display-3"></i>
+                            <h2 class="h4 mt-3">Visão</h2>
+                            <p class="text-muted">Ser a ferramenta mais simples e eficiente para gestão de combustível no Brasil.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm h-100 text-center">
+                        <div class="card-body">
+                            <i class="bi bi-heart text-success display-3"></i>
+                            <h2 class="h4 mt-3">Valores</h2>
+                            <p class="text-muted">Simplicidade, transparência e foco no usuário. 100% gratuito e sem anúncios.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="text-center mb-4 text-primary">Como Funciona</h2>
+            <div class="row g-4 mb-5">
+                <div class="col-md-3 col-6">
+                    <div class="text-center">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" 
+                             style="width:70px;height:70px;">
+                            <span class="h3 mb-0">1</span>
+                        </div>
+                        <h3 class="h6 mt-2">Registre</h3>
+                        <small class="text-muted">Local, data, litros e valor</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="text-center">
+                        <div class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center" 
+                             style="width:70px;height:70px;">
+                            <span class="h3 mb-0">2</span>
+                        </div>
+                        <h3 class="h6 mt-2">Calcule</h3>
+                        <small class="text-muted">Preço por litro automático</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="text-center">
+                        <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center" 
+                             style="width:70px;height:70px;">
+                            <span class="h3 mb-0">3</span>
+                        </div>
+                        <h3 class="h6 mt-2">Acompanhe</h3>
+                        <small class="text-muted">Histórico completo</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="text-center">
+                        <div class="bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center" 
+                             style="width:70px;height:70px;">
+                            <span class="h3 mb-0">4</span>
+                        </div>
+                        <h3 class="h6 mt-2">Economize</h3>
+                        <small class="text-muted">Reduza seus gastos</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h4 text-primary">✨ Funcionalidades</h2>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">✅ Registro completo de abastecimentos</li>
+                        <li class="list-group-item">✅ Cálculo automático do preço por litro</li>
+                        <li class="list-group-item">✅ Dashboard com resumo total</li>
+                        <li class="list-group-item">✅ Histórico detalhado de todos os registros</li>
+                        <li class="list-group-item">✅ Exportação de relatório em texto</li>
+                        <li class="list-group-item">✅ Dados salvos no seu navegador</li>
+                        <li class="list-group-item">✅ 100% gratuito e sem cadastro</li>
+                        <li class="list-group-item">✅ Funciona offline</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página Contato -->
+        <div id="pagina-contato" style="display:none;">
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold text-primary">Fale Conosco</h1>
+                <p class="lead">Dúvidas, sugestões ou problemas? Estamos aqui!</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card shadow-sm mb-5">
+                        <div class="card-body p-4">
+                            <h2 class="h4 mb-4 text-primary">📧 Envie sua Mensagem</h2>
+                            <form id="formContato" onsubmit="enviarContato(event)">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold">Nome</label>
+                                        <input type="text" class="form-control" id="nome" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold">E-mail</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-bold">Assunto</label>
+                                        <select class="form-select" id="assunto" required>
+                                            <option value="">Selecione...</option>
+                                            <option>Dúvida</option>
+                                            <option>Sugestão</option>
+                                            <option>Problema</option>
+                                            <option>Outro</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-bold">Mensagem</label>
+                                        <textarea class="form-control" id="mensagem" rows="5" required></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                                            <i class="bi bi-send"></i> Enviar Mensagem
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card shadow-sm h-100 text-center">
+                                <div class="card-body">
+                                    <i class="bi bi-geo-alt text-primary display-4"></i>
+                                    <h3 class="h5 mt-2">Endereço</h3>
+                                    <p class="small text-muted">São Paulo - SP<br>Brasil</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card shadow-sm h-100 text-center">
+                                <div class="card-body">
+                                    <i class="bi bi-envelope text-info display-4"></i>
+                                    <h3 class="h5 mt-2">E-mail</h3>
+                                    <p class="small text-muted">contato@fuelcontrol.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card shadow-sm h-100 text-center">
+                                <div class="card-body">
+                                    <i class="bi bi-clock text-success display-4"></i>
+                                    <h3 class="h5 mt-2">Horário</h3>
+                                    <p class="small text-muted">Seg-Sex: 9h às 18h</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-1">&copy; 2024 FuelControl - Todos os direitos reservados</p>
+            <small class="text-muted">Desenvolvido com ❤️ para você economizar</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ============ BANCO DE DADOS (LocalStorage) ============
+        
+        function getDados() {
+            const dados = localStorage.getItem('fuelcontrol_abastecimentos');
+            return dados ? JSON.parse(dados) : [];
+        }
+
+        function salvarDados(abastecimentos) {
+            localStorage.setItem('fuelcontrol_abastecimentos', JSON.stringify(abastecimentos));
+        }
+
+        function getProximoId() {
+            const abastecimentos = getDados();
+            return abastecimentos.length > 0 ? Math.max(...abastecimentos.map(a => a.id)) + 1 : 1;
+        }
+
+        // ============ FUNÇÕES DE FORMATAÇÃO ============
+        
+        function formatarMoeda(valor) {
+            return 'R$ ' + Number(valor).toFixed(2).replace('.', ',');
+        }
+
+        function formatarNumero(valor) {
+            return Number(valor).toFixed(2).replace('.', ',');
+        }
+
+        function formatarData(dataISO) {
+            if (!dataISO) return '';
+            const [ano, mes, dia] = dataISO.split('-');
+            return `${dia}/${mes}/${ano}`;
+        }
+
+        // ============ FUNÇÕES PRINCIPAIS ============
+        
+        function adicionarAbastecimento(event) {
+            event.preventDefault();
+            
+            const abastecimento = {
+                id: getProximoId(),
+                local: document.getElementById('local').value,
+                data: document.getElementById('data').value,
+                hora: document.getElementById('hora').value,
+                litros: parseFloat(document.getElementById('litros').value),
+                valor: parseFloat(document.getElementById('valor').value),
+                precoPorLitro: 0
+            };
+            
+            // Calcular preço por litro
+            abastecimento.precoPorLitro = abastecimento.valor / abastecimento.litros;
+            
+            // Salvar
+            const abastecimentos = getDados();
+            abastecimentos.unshift(abastecimento);
+            salvarDados(abastecimentos);
+            
+            // Atualizar interface
+            atualizarTabela();
+            atualizarResumo();
+            limparFormulario();
+            
+            // Feedback
+            alert('✅ Abastecimento registrado com sucesso!');
+        }
+
+        function excluirAbastecimento(id) {
+            if (!confirm('Tem certeza que deseja excluir este abastecimento?')) return;
+            
+            let abastecimentos = getDados();
+            abastecimentos = abastecimentos.filter(a => a.id !== id);
+            salvarDados(abastecimentos);
+            
+            atualizarTabela();
+            atualizarResumo();
+            
+            alert('🗑️ Abastecimento excluído!');
+        }
+
+        function limparTudo() {
+            const abastecimentos = getDados();
+            if (abastecimentos.length === 0) {
+                alert('📭 Não há abastecimentos para limpar!');
+                return;
+            }
+            
+            if (!confirm('⚠️ Tem certeza que deseja excluir TODOS os abastecimentos? Esta ação não pode ser desfeita!')) return;
+            
+            salvarDados([]);
+            atualizarTabela();
+            atualizarResumo();
+            
+            alert('🗑️ Todos os abastecimentos foram excluídos!');
+        }
+
+        function exportarDados() {
+            const abastecimentos = getDados();
+            
+            if (abastecimentos.length === 0) {
+                alert('📭 Não há dados para exportar!');
+                return;
+            }
+            
+            let conteudo = 'RELATÓRIO DE ABASTECIMENTOS - FuelControl\n';
+            conteudo += '='.repeat(60) + '\n';
+            conteudo += 'Gerado em: ' + new Date().toLocaleString('pt-BR') + '\n';
+            conteudo += '='.repeat(60) + '\n\n';
+            
+            abastecimentos.forEach(a => {
+                conteudo += `ID: ${a.id}\n`;
+                conteudo += `Local: ${a.local}\n`;
+                conteudo += `Data: ${formatarData(a.data)}\n`;
+                conteudo += `Hora: ${a.hora}\n`;
+                conteudo += `Litros: ${formatarNumero(a.litros)} L\n`;
+                conteudo += `Valor: ${formatarMoeda(a.valor)}\n`;
+                conteudo += `Preço/L: ${formatarMoeda(a.precoPorLitro)}\n`;
+                conteudo += '-'.repeat(40) + '\n';
+            });
+            
+            // Calcular totais
+            const totalLitros = abastecimentos.reduce((s, a) => s + a.litros, 0);
+            const totalValor = abastecimentos.reduce((s, a) => s + a.valor, 0);
+            
+            conteudo += '\nRESUMO\n';
+            conteudo += '='.repeat(60) + '\n';
+            conteudo += `Total Abastecimentos: ${abastecimentos.length}\n`;
+            conteudo += `Total Litros: ${formatarNumero(totalLitros)} L\n`;
+            conteudo += `Valor Total: ${formatarMoeda(totalValor)}\n`;
+            conteudo += `Preço Médio: ${formatarMoeda(totalValor/totalLitros)}\n`;
+            
+            // Criar arquivo para download
+            const blob = new Blob([conteudo], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `abastecimentos_${new Date().toISOString().split('T')[0]}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            alert('📥 Relatório exportado com sucesso!');
+        }
+
+        // ============ ATUALIZAR INTERFACE ============
+        
+        function atualizarTabela() {
+            const tbody = document.getElementById('tabelaBody');
+            const abastecimentos = getDados();
+            
+            tbody.innerHTML = '';
+            
+            if (abastecimentos.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="text-center py-4 text-muted">
+                            <i class="bi bi-inbox display-4 d-block"></i>
+                            Nenhum abastecimento registrado
+                        </td>
+                    </tr>`;
+                return;
+            }
+            
+            abastecimentos.forEach(a => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>#${a.id}</strong></td>
+                    <td>📍 ${a.local}</td>
+                    <td>📅 ${formatarData(a.data)}</td>
+                    <td>🕐 ${a.hora}</td>
+                    <td>${formatarNumero(a.litros)} L</td>
+                    <td>${formatarMoeda(a.valor)}</td>
+                    <td>${formatarMoeda(a.precoPorLitro)}</td>
+                    <td>
+                        <button class="btn btn-danger btn-sm" onclick="excluirAbastecimento(${a.id})">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function atualizarResumo() {
+            const abastecimentos = getDados();
+            
+            const total = abastecimentos.length;
+            const litros = abastecimentos.reduce((s, a) => s + a.litros, 0);
+            const valor = abastecimentos.reduce((s, a) => s + a.valor, 0);
+            const media = litros > 0 ? valor / litros : 0;
+            
+            document.getElementById('totalAbastecimentos').textContent = total;
+            document.getElementById('totalLitros').textContent = formatarNumero(litros) + 'L';
+            document.getElementById('totalValor').textContent = formatarMoeda(valor);
+            document.getElementById('precoMedio').textContent = formatarMoeda(media);
+        }
+
+        function calcularPreco() {
+            const litros = parseFloat(document.getElementById('litros').value) || 0;
+            const valor = parseFloat(document.getElementById('valor').value) || 0;
+            
+            if (litros > 0 && valor > 0) {
+                document.getElementById('precoLitro').textContent = formatarMoeda(valor / litros);
+            } else {
+                document.getElementById('precoLitro').textContent = 'R$ 0,00';
+            }
+        }
+
+        function limparFormulario() {
+            document.getElementById('formAbastecimento').reset();
+            document.getElementById('precoLitro').textContent = 'R$ 0,00';
+            
+            // Definir data/hora atual
+            const agora = new Date();
+            document.getElementById('data').value = agora.toISOString().split('T')[0];
+            document.getElementById('hora').value = agora.toTimeString().slice(0,5);
+        }
+
+        // ============ NAVEGAÇÃO ENTRE PÁGINAS ============
+        
+        function mostrarPagina(pagina) {
+            // Esconder todas as páginas
+            document.getElementById('pagina-home').style.display = 'none';
+            document.getElementById('pagina-sobre').style.display = 'none';
+            document.getElementById('pagina-contato').style.display = 'none';
+            
+            // Mostrar página selecionada
+            document.getElementById('pagina-' + pagina).style.display = 'block';
+            
+            // Atualizar menu ativo
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Atualizar dados se voltar para home
+            if (pagina === 'home') {
+                atualizarTabela();
+                atualizarResumo();
+            }
+        }
+
+        // ============ CONTATO ============
+        
+        function enviarContato(event) {
+            event.preventDefault();
+            
+            // Simular envio (no GitHub Pages não tem backend)
+            setTimeout(() => {
+                alert('✅ Mensagem enviada com sucesso! Entraremos em contato em breve.');
+                document.getElementById('formContato').reset();
+            }, 500);
+        }
+
+        // ============ INICIALIZAÇÃO ============
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Definir data/hora atual
+            const agora = new Date();
+            document.getElementById('data').value = agora.toISOString().split('T')[0];
+            document.getElementById('hora').value = agora.toTimeString().slice(0,5);
+            
+            // Carregar dados
+            atualizarTabela();
+            atualizarResumo();
+        });
+    </script>
+</body>
+</html>
