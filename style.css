@@ -1,0 +1,211 @@
+/* Custom CSS - FuelControl */
+
+:root {
+    --primary-color: #0066cc;
+    --primary-dark: #004d99;
+    --secondary-color: #f8f9fa;
+    --text-color: #333333;
+    --text-muted: #6c757d;
+}
+
+/* Gradiente personalizado */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #0066cc 0%, #004d99 100%);
+}
+
+/* Cards com hover suave */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Header fixo */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+/* Navbar personalizada */
+.navbar {
+    min-height: 70px;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #ffd700 !important;
+}
+
+/* Tabela responsiva */
+.table th {
+    font-weight: 600;
+    background-color: #f8f9fa;
+    border-top: none;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Botões personalizados */
+.btn {
+    font-weight: 500;
+    padding: 0.5rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #0066cc;
+    border-color: #0066cc;
+}
+
+.btn-primary:hover {
+    background-color: #004d99;
+    border-color: #004d99;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 102, 204, 0.4);
+}
+
+.btn-lg {
+    padding: 0.75rem 2rem;
+}
+
+/* Accordion personalizado */
+.accordion-button:not(.collapsed) {
+    background-color: #e7f1ff;
+    color: #0066cc;
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(0, 102, 204, 0.25);
+    border-color: #0066cc;
+}
+
+/* Formulários */
+.form-control:focus,
+.form-select:focus {
+    border-color: #0066cc;
+    box-shadow: 0 0 0 0.25rem rgba(0, 102, 204, 0.25);
+}
+
+.form-label {
+    margin-bottom: 0.5rem;
+    color: #333333;
+}
+
+/* Input group */
+.input-group-text {
+    background-color: #f8f9fa;
+    border-color: #dee2e6;
+}
+
+/* Carousel */
+.carousel-item {
+    min-height: 300px;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 5%;
+}
+
+/* Alert personalizado */
+.alert-info {
+    background-color: #e7f1ff;
+    border-color: #b6d4fe;
+    color: #0066cc;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2.5rem;
+    }
+    
+    .display-6 {
+        font-size: 1.5rem;
+    }
+    
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    .btn-lg {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    .carousel-item {
+        min-height: 200px;
+    }
+}
+
+@media (max-width: 576px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .card-body {
+        padding: 1.5rem;
+    }
+}
+
+/* Acessibilidade */
+:focus {
+    outline: 3px solid #0066cc;
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: #0066cc;
+    color: white;
+    padding: 8px;
+    z-index: 100;
+    transition: top 0.3s ease;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* Animações suaves */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Contraste para texto */
+.text-muted {
+    color: #6c757d !important;
+}
+
+/* Footer */
+footer a:hover {
+    color: #ffd700 !important;
+    text-decoration: underline !important;
+}

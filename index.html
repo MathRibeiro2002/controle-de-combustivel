@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Controle de Combustível - Gerencie seus abastecimentos de forma inteligente. Dashboard completo com relatórios e histórico.">
+    <meta name="keywords" content="combustível, controle, abastecimento, gestão, veículos, economia">
+    <meta name="author" content="FuelControl">
+    <meta name="robots" content="index, follow">
+    <title>FuelControl - Dashboard de Abastecimentos</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/custom.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm" aria-label="Navegação principal">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <i class="bi bi-fuel-pump fs-4 me-2"></i>
+                    <span class="fw-bold">FuelControl</span>
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" 
+                        aria-controls="navbarMain" aria-expanded="false" aria-label="Alternar navegação">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarMain">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="index.html">
+                                <i class="bi bi-speedometer2 me-1"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="sobre.html">
+                                <i class="bi bi-info-circle me-1"></i> Sobre
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contato.html">
+                                <i class="bi bi-envelope me-1"></i> Contato
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section com Carousel -->
+        <section class="bg-gradient-primary text-white py-5" aria-label="Destaques">
+            <div class="container">
+                <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" aria-label="Carrossel de destaques">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    </div>
+                    
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <div class="text-center py-5">
+                                <i class="bi bi-graph-up display-1 mb-3"></i>
+                                <h2 class="fw-bold">Controle Total dos seus Abastecimentos</h2>
+                                <p class="lead mb-4">Monitore cada litro, economize dinheiro e otimize sua frota</p>
+                                <a href="contato.html" class="btn btn-light btn-lg fw-bold">Começar Agora</a>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="text-center py-5">
+                                <i class="bi bi-calculator display-1 mb-3"></i>
+                                <h2 class="fw-bold">Relatórios Detalhados</h2>
+                                <p class="lead mb-4">Acompanhe médias, totais e histórico completo</p>
+                                <a href="sobre.html" class="btn btn-light btn-lg fw-bold">Saiba Mais</a>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="text-center py-5">
+                                <i class="bi bi-shield-check display-1 mb-3"></i>
+                                <h2 class="fw-bold">100% Gratuito e Seguro</h2>
+                                <p class="lead mb-4">Seus dados salvos com total segurança</p>
+                                <a href="contato.html" class="btn btn-light btn-lg fw-bold">Cadastre-se</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Anterior</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Próximo</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section class="py-5" aria-label="Dashboard principal">
+            <div class="container">
+                <h1 class="text-center mb-5 fw-bold text-primary">Dashboard de Abastecimentos</h1>
+                
+                <!-- Cards de Resumo -->
+                <div class="row g-4 mb-5">
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-fuel-pump text-primary display-4 mb-3"></i>
+                                <h3 class="h5 card-title">Total Abastecimentos</h3>
+                                <p class="display-6 fw-bold text-primary mb-0" id="totalAbastecimentos">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-droplet text-info display-4 mb-3"></i>
+                                <h3 class="h5 card-title">Total Litros</h3>
+                                <p class="display-6 fw-bold text-info mb-0" id="totalLitros">0 L</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-cash-stack text-success display-4 mb-3"></i>
+                                <h3 class="h5 card-title">Valor Total</h3>
+                                <p class="display-6 fw-bold text-success mb-0" id="totalValor">R$ 0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-calculator text-warning display-4 mb-3"></i>
+                                <h3 class="h5 card-title">Preço Médio</h3>
+                                <p class="display-6 fw-bold text-warning mb-0" id="precoMedio">R$ 0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulário de Registro -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="card border-0 shadow">
+                            <div class="card-header bg-primary text-white">
+                                <h2 class="h5 mb-0">
+                                    <i class="bi bi-plus-circle me-2"></i>Registrar Novo Abastecimento
+                                </h2>
+                            </div>
+                            <div class="card-body">
+                                <form id="abastecimentoForm" novalidate>
+                                    <div class="row g-3">
+                                        <div class="col-12 col-md-6">
+                                            <label for="local" class="form-label fw-semibold">Local de Abastecimento</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                                                <input type="text" class="form-control" id="local" 
+                                                       placeholder="Ex: Posto Shell - Centro" required>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-6 col-md-3">
+                                            <label for="data" class="form-label fw-semibold">Data</label>
+                                            <input type="date" class="form-control" id="data" required>
+                                        </div>
+                                        
+                                        <div class="col-6 col-md-3">
+                                            <label for="hora" class="form-label fw-semibold">Hora</label>
+                                            <input type="time" class="form-control" id="hora" required>
+                                        </div>
+                                        
+                                        <div class="col-12 col-md-6">
+                                            <label for="litros" class="form-label fw-semibold">Quantidade (Litros)</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">L</span>
+                                                <input type="number" class="form-control" id="litros" 
+                                                       placeholder="0.00" step="0.01" min="0.01" required>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-12 col-md-6">
+                                            <label for="valor" class="form-label fw-semibold">Valor Total (R$)</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">R$</span>
+                                                <input type="number" class="form-control" id="valor" 
+                                                       placeholder="0.00" step="0.01" min="0.01" required>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-12">
+                                            <div class="alert alert-info mb-0" role="alert">
+                                                <i class="bi bi-info-circle me-2"></i>
+                                                Preço por litro calculado automaticamente: 
+                                                <strong id="precoLitro">R$ 0,00</strong>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-12">
+                                            <button type="submit" class="btn btn-primary btn-lg">
+                                                <i class="bi bi-check-lg me-2"></i>Adicionar Abastecimento
+                                            </button>
+                                            <button type="button" class="btn btn-outline-secondary btn-lg ms-2" 
+                                                    onclick="limparCampos()">
+                                                <i class="bi bi-arrow-counterclockwise me-2"></i>Limpar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tabela de Histórico -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card border-0 shadow">
+                            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                                <h2 class="h5 mb-0">
+                                    <i class="bi bi-clock-history me-2"></i>Histórico de Abastecimentos
+                                </h2>
+                                <div>
+                                    <button class="btn btn-light btn-sm" onclick="exportarDados()">
+                                        <i class="bi bi-download me-1"></i>Exportar
+                                    </button>
+                                    <button class="btn btn-outline-light btn-sm ms-1" 
+                                            data-bs-toggle="modal" data-bs-target="#modalLimparTudo">
+                                        <i class="bi bi-trash me-1"></i>Limpar Tudo
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0" aria-label="Tabela de histórico de abastecimentos">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th scope="col">ID</th>
+                                                <th scope="col">Local</th>
+                                                <th scope="col">Data</th>
+                                                <th scope="col">Hora</th>
+                                                <th scope="col">Litros</th>
+                                                <th scope="col">Valor</th>
+                                                <th scope="col">Preço/L</th>
+                                                <th scope="col">Ações</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tabelaBody">
+                                            <!-- Dados inseridos via JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div id="mensagemVazio" class="text-center py-5 text-muted" style="display: none;">
+                                    <i class="bi bi-inbox display-1"></i>
+                                    <p class="mt-3">Nenhum abastecimento registrado ainda</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Exclusão -->
+    <div class="modal fade" id="modalExcluir" tabindex="-1" aria-labelledby="modalExcluirLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h3 class="modal-title h5" id="modalExcluirLabel">
+                        <i class="bi bi-exclamation-triangle me-2"></i>Confirmar Exclusão
+                    </h3>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Tem certeza que deseja excluir este abastecimento?</p>
+                    <p class="text-muted">Esta ação não pode ser desfeita.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger" id="confirmarExclusao">
+                        <i class="bi bi-trash me-1"></i>Sim, Excluir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Limpar Tudo -->
+    <div class="modal fade" id="modalLimparTudo" tabindex="-1" aria-labelledby="modalLimparTudoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h3 class="modal-title h5" id="modalLimparTudoLabel">
+                        <i class="bi bi-exclamation-triangle me-2"></i>Limpar Todos os Dados
+                    </h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Você está prestes a excluir TODOS os abastecimentos registrados.</p>
+                    <p class="text-danger fw-bold">Esta ação é irreversível!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-warning" onclick="excluirTodos()">
+                        <i class="bi bi-trash me-1"></i>Limpar Tudo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 FuelControl. Todos os direitos reservados.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="sobre.html" class="text-white text-decoration-none me-3">Sobre</a>
+                    <a href="contato.html" class="text-white text-decoration-none">Contato</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>
